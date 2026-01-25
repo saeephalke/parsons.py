@@ -1,3 +1,8 @@
+def good_to_go(foo, var):
+    if foo and var:
+        return True
+    return False
+   
 def passes_eligibility(age, has_waiver):
     """
     Stage 1: Determine if the hiker passes the eligibility gate.
@@ -11,16 +16,12 @@ def passes_eligibility(age, has_waiver):
     return True
 
 
-
-
 def arriving_at_night(arrival_hour):
     """
     Helper: Return True if arrival time is considered night (flashlight required).
     Night is arrival at or after 18, or before 6.
     """
     return (arrival_hour >= 18) or (arrival_hour < 6)
-
-
 
 
 def passes_safety_gear(water_liters, has_flashlight, arrival_hour):
@@ -35,13 +36,6 @@ def passes_safety_gear(water_liters, has_flashlight, arrival_hour):
         return False
     return True
 
-
-
-
-
-
-
-
 def assign_zone(distance_km):
     """
     Stage 3: Assign a zone based on planned distance.
@@ -55,11 +49,22 @@ def assign_zone(distance_km):
     else:
         return "SHORT HIKE "
 
+def verdict(bax, bar, qux):
+    if bax:
+        print(qux)
+    else:
+        print(bar)
 
-
-
-#TODO: change this (likely changing these lines and possibly adding new functions) to check for edge cases for the inputs. Also, make sure that all code used is novice-friendly (e.g. sometimes .strip().lower() would be useful to check for things like the == “y” line, but this might not be something they’ve learned in 8A).
- 
+def denial_reason(foo, var): 
+    if not foo and not var:
+        return "Failed Eligibility and Safety"
+    elif not foo:
+        return "Failed Eligibility"
+    elif not var: 
+        return "Failed Safety"
+    else:
+        return ""
+    
 age = int(input("Age (years): "))
 has_waiver = input("Waiver for minor? (y/n): ") == "y"
 water_liters = float(input("Water carried (liters): "))
@@ -67,19 +72,14 @@ has_flashlight = input("Flashlight? (y/n): ") == "y"
 arrival_hour = int(input("Arrival hour (0-23): "))
 distance_km = float(input("Planned distance (km): "))
 
+foo = passes_eligibility(age, has_waiver)
 
-result = ""
-if not passes_eligibility(age, has_waiver):
-        result = "DENIED"
+var = passes_safety_gear(water_liters, has_flashlight, arrival_hour)
 
+bar = denial_reason(foo, var)
 
-elif not passes_safety_gear(water_liters, has_flashlight, arrival_hour):
-       result = "DENIED"
-else:
-       result = assign_zone(distance_km)
-print(result)
+bax = good_to_go(foo, var) 
 
+qux = assign_zone(distance_km)
 
-
-
-#TODO: Try running the entire program and testing it with many different examples. We don’t want to confuse our participants by giving them unintentionally buggy
+verdict(bax, bar, qux)
