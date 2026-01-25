@@ -82,4 +82,7 @@ bax = good_to_go(foo, var)
 
 qux = assign_zone(distance_km)
 
-verdict(bax, bar, qux)
+if bax:
+    print(qux)
+else: 
+    print(bar)
