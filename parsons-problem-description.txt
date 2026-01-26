@@ -1,0 +1,42 @@
+Trail Access Decision Program:
+A park uses a program built from seven functions, various function calls, and user input to decide whether a hiker is allowed into the park. If the hiker is allowed, the program outputs the zone hiker’s planned hike. 
+---------------------------------------------------------------------------------
+Inputs
+Here are the inputs the user gives when the program starts that will be used throughout the decision making process. Assume the user inputs valid values for each input. (Ex: no negative age, only inputs an hour within the 0-23 hour range, only “y” or “n” inputs for the questions asking yes or no questions).  
+age (int): hiker’s age in years
+has_waiver (bool): whether a minor has a signed waiver from a parent or guardian 
+water_liters (float): liters of water carried
+has_flashlight (bool): whether the hiker has a flashlight
+arrival_hour (int): hour of arrival in 24-hour time (0–23)
+distance_km (float): planned hike distance in kilometers
+---------------------------------------------------------------------------------
+Functions
+Here are the descriptions of the functions within the program: 
+arriving_at_night:
+If arrival_hour >= 18 or arrival_hour < 6, return True. Otherwise, return False
+passes_eligibility
+If age < 12: DENIED
+If 12 <= age < 18 and has_waiver is False: DENIED
+passes_safety_gear
+Must have at least 1.0 liters of water
+If arriving at or after 18 OR before 6, a flashlight is required 
+If either of the above requirements are not met: DENIED
+ assign_zone
+If distance_km >= 16: zone is LONG HIKE
+Else if distance_km >= 8: zone is MEDIUM HIKE
+Else if distance_km >= 0: zone is SHORT HIKE
+denial_reason
+If hiker fails eligibility and safety conditions return "Failed Eligibility and Safety"
+If hiker fails eligibility condition, return “Failed Eligibility”
+If hiker fails safety condition, return “Failed Safety”
+If hiker does not fail any conditions return “”
+good_to_go
+If hiker is eligible and meets safety, returns True. Otherwise, returns False.
+verdict
+If hiker is eligible and meets safety conditions, return the assigned zone. Otherwise, return the reason why they were denied.
+---------------------------------------------------------------------------------
+Output
+Print a single line:
+"Failed Eligibility and Safety" if denied due to eligibility and safety, otherwise the hike length 
+“Failed Eligibility" if denied due to eligibility
+“Failed Safety” if denied due to safety
