@@ -1,5 +1,5 @@
 Sandwich Order Program:
-This program prints out a user's order. Each order may have a different type of bread, real or imitation chicken, and a side.
+This program prints out a user's order. Each order may have a different type of bread, real or imitation chicken, and a side. Assume all functions are correct and contain no errors
 -----------------------------
 Input:
 Here are the inputs the user gives when the program starts that will be used throughout the decision making process. Assume the user always gives the correct input (Eg. the user will not input 't' for bread)
