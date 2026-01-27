@@ -1,45 +1,22 @@
 Sandwich order
 This program prints out a customer's order. Each order may have a different type of bread, real or imitation chicken, and a side.
-
+-----------------------------
 Input:
 Here are the inputs the user gives when the program starts that will be used throughout the decision making process. Assume the user always gives the correct input (Eg. the user will not input 't' for bread)
 
 bread (char): A letter representing a type of bread
 veg (bool): Whether or not user is vegetarian
 side (bool): Whether or not user wants fries
+-----------------------------
+Functions:
+add_bread:
+If bread is 's', return "Sourdough". If bread is 'w', return "Wheat". If bread is 'r', return "Rye". 
 
-Stage 1:
+add_meat:
+If veg, return " with Imitation Chicken". Otherwise, return " with Chicken"
 
-def add_bread(bread):
-    if bread == 's':
-        return "Sourdough"
-    elif bread == 'w':
-        return "Wheat"
-    elif bread == 'r':
-        return "Rye"
+with_side:
+If side, return " with fries". Otherwise, return an empty string.
 
-def add_meat(veg):
-    if veg:
-        return " with Imitation Chicken"
-    return " with Chicken"
-
-def with_side(side):
-    if side:
-        return " with fries"
-    return ""
-   
-def read_order(yuz, guz, quz):
-    print(yuz + guz)
-    if side:
-        vuz = with_side(quz)
-        print(vuz)
-
-bread = input("Bread (r for rye, w for wheat, s for sourdough): ")
-veg = input("Vegetarian? (y/n): ") == "y"
-side = input("With fries? (y/n): ") == "y"
-
-pax = add_bread(bread)
-
-foo = add_meat(veg)
-
-read_order(pax, foo, side)
+read_order:
+Print the type of bread and meat. If side, print the side as well.
