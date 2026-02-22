@@ -1,8 +1,3 @@
-def good_to_go(foo, var):
-    if foo and var:
-        return True
-    return False
-   
 def passes_eligibility(age, has_waiver):
     """
     Stage 1: Determine if the hiker passes the eligibility gate.
@@ -49,12 +44,6 @@ def assign_zone(distance_km):
     else:
         return "SHORT HIKE "
 
-def verdict(bax, bar, qux):
-    if bax:
-        print(qux)
-    else:
-        print(bar)
-
 def denial_reason(foo, var): 
     if not foo and not var:
         return "Failed Eligibility and Safety"
@@ -63,7 +52,13 @@ def denial_reason(foo, var):
     elif not var: 
         return "Failed Safety"
     else:
-        return ""
+        return "Passed"
+    
+def verdict(bar, qux):
+    if bar == "Passed":
+        print(qux)
+    else:
+        print(bar)
     
 age = int(input("Age (years): "))
 has_waiver = input("Waiver for minor? (y/n): ") == "y"
@@ -78,8 +73,6 @@ var = passes_safety_gear(water_liters, has_flashlight, arrival_hour)
 
 bar = denial_reason(foo, var)
 
-bax = good_to_go(foo, var) 
-
 qux = assign_zone(distance_km)
 
-verdict(bax, bar, qux)
+verdict(bar, qux)
