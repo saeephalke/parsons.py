@@ -44,7 +44,7 @@ def assign_zone(distance_km):
     else:
         return "SHORT HIKE "
 
-def denial_reason(foo, var): 
+def accept_or_denial_reason(foo, var): 
     if not foo and not var:
         return "Failed Eligibility and Safety"
     elif not foo:
@@ -71,7 +71,7 @@ foo = passes_eligibility(age, has_waiver)
 
 var = passes_safety_gear(water_liters, has_flashlight, arrival_hour)
 
-bar = denial_reason(foo, var)
+bar = accept_or_denial_reason(foo, var)
 
 qux = assign_zone(distance_km)
 
